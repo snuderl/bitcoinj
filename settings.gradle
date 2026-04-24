@@ -46,3 +46,6 @@ project(':integration-test').name = 'bitcoinj-integration-test'
 
 include 'examples-kotlin'
 project(':examples-kotlin').name = 'bitcoinj-examples-kotlin'
+
+include 'benchmarks'
+project(':benchmarks').name = 'bitcoinj-benchmarks'

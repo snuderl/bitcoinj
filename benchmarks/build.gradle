@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'me.champeau.jmh' version '0.7.3'
+}
+
+dependencies {
+    jmh project(':bitcoinj-base')
+    jmh 'org.openjdk.jmh:jmh-core:1.37'
+    jmh 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['--release', '17'])
+    // The root project applies errorprone+NullAway to all projects, but the JMH-generated
+    // source set isn't set up with NullAway's annotation processor. Disable errorprone here.
+    options.errorprone.enabled = false
+}
+
+jmh {
+    // Workload-focused defaults. Override on the CLI with -Pjmh.args="..." for deeper runs.
+    warmupIterations = 3
+    iterations = 5
+    fork = 2
+    timeOnIteration = '2s'
+    warmup = '2s'
+    resultFormat = 'TEXT'
+}
